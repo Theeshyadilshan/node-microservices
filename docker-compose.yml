@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+      image: rabbitmq:alpine
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend:/app
+      # - /app/node_modules
+  book-service:
+    build: ./book-service
+    volumes:
+      - ./book-service:/app
+      # - /app/node_modules
+    restart: always
+    depends_on:
+      - rabbitmq
+    env_file:
+      - ./env/book-service.env
+  user-service:
+    build: ./user-service
+    volumes:
+      - ./user-service:/app
+      # - /app/node_modules
+    restart: on-failure
+    depends_on:
+      - rabbitmq
+    env_file:
+      - ./env/user-service.env
+  comment-service:
+    build: ./comment-service
+    volumes:
+      - ./comment-service:/app
+      # - /app/node_modules
+    restart: on-failure
+    depends_on:
+      - rabbitmq
+    env_file:
+      - ./env/comment-service.env
+  recommendation-service:
+    build: ./recommendation-service
+    volumes:
+      - ./recommendation-service:/code
+      # - /app/node_modules
+    restart: always
+    depends_on:
+      - rabbitmq
+    env_file:
+      - ./env/recommendation-service.env
+  nginx:
+    image: "nginx:latest"
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - frontend
+      - book-service
+      - recommendation-service
+  
+    
+      

@@ -1,0 +1,17 @@
+# Ignore Python bytecode files
+**/__pycache__
+
+# Ignore development-related files
+.env
+*.log
+*.sqlite3
+
+# Ignore Docker-related files
+.dockerignore
+Dockerfile
+
+# Ignore version control files
+.git
+
+# Ignore virtual environment directory
+venv/
